@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Pharmacy;
 using Pharmacy.Auth;
 using Pharmacy.Database;
+using Pharmacy.EInvoice;
 using Pharmacy.Http;
 using Pharmacy.Pages;
 using Pharmacy.Stock;
@@ -78,6 +79,7 @@ builder.Services.AddSingleton<Clock>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<Audit>();
 builder.Services.AddScoped<Ledger>();
+builder.Services.AddEInvoicing();
 
 var app = builder.Build();
 
@@ -166,6 +168,7 @@ staff.MapPost("/customers/{id:long}/payments", Customers.Payment);
 
 var pharmacist = staff.MapGroup("").RequireRole(Roles.Owner, Roles.Pharmacist);
 pharmacist.MapPost("/sales/{id:long}/refund", Sales.Refund);
+EInvoices.Map(staff);
 
 app.Run();
 
