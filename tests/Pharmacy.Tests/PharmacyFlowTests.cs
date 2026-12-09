@@ -187,6 +187,22 @@ public class PharmacyFlowTests : IDisposable
     }
 
     [Fact]
+    public async Task Deleting_a_batch_with_register_rows_is_refused_by_the_database()
+    {
+        var p = Product(PoisonGroup.D);
+        await Receive(p, ("D1", Today.AddYears(1), 10));
+        await Sell(pharmacist, p, 1, i => i with { Customer = new("Ali") });
+
+        // Laravel's `constrained()` restricts: no cascade may take register or ledger rows with the batch.
+        await app.Run(async s =>
+        {
+            var db = s.GetRequiredService<AppDb>();
+            await Assert.ThrowsAnyAsync<Exception>(() => db.Batches.ExecuteDeleteAsync());
+        });
+        Assert.Equal(1, app.Query(db => db.PoisonRegisterEntries.Count()));
+    }
+
+    [Fact]
     public async Task Cash_sale_rejects_short_tender()
     {
         var p = Product();

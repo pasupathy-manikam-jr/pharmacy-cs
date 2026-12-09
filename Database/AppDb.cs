@@ -47,6 +47,17 @@ public class AppDb(DbContextOptions<AppDb> options, Clock clock) : DbContext(opt
     sealed class DateOnlyConverter() : Microsoft.EntityFrameworkCore.Storage.ValueConversion.ValueConverter<DateOnly, DateTime>(
         d => d.ToDateTime(TimeOnly.MinValue), d => DateOnly.FromDateTime(d));
 
+    static readonly HashSet<(Type, string)> CascadeKeys =
+    [
+        (typeof(GoodsReceiptLine), nameof(GoodsReceiptLine.GoodsReceiptId)),
+        (typeof(SaleLine), nameof(SaleLine.SaleId)),
+        (typeof(RefundLine), nameof(RefundLine.RefundId)),
+        (typeof(PurchaseOrderLine), nameof(PurchaseOrderLine.PurchaseOrderId)),
+        (typeof(EInvoiceLog), nameof(EInvoiceLog.DocumentId)),
+        (typeof(UserRole), nameof(UserRole.RoleId)),
+        (typeof(UserRole), nameof(UserRole.ModelId)),
+    ];
+
     protected override void OnModelCreating(ModelBuilder model)
     {
         model.Entity<User>(e =>
@@ -221,7 +232,10 @@ public class AppDb(DbContextOptions<AppDb> options, Clock clock) : DbContext(opt
                 if (property.ClrType == typeof(string) && property.GetMaxLength() is null && property.GetColumnType() is null)
                     property.SetMaxLength(255);
             }
-            foreach (var key in entity.GetForeignKeys()) key.DeleteBehavior = key.DeleteBehavior == DeleteBehavior.Cascade ? DeleteBehavior.Cascade : DeleteBehavior.Restrict;
+            // Laravel's `constrained()` restricts deletes; only the PHP migrations' `cascadeOnDelete()` keys cascade.
+            // Register and ledger rows must never vanish with a deleted batch, product or user.
+            foreach (var key in entity.GetForeignKeys())
+                key.DeleteBehavior = CascadeKeys.Contains((entity.ClrType, key.Properties[0].Name)) ? DeleteBehavior.Cascade : DeleteBehavior.Restrict;
         }
     }
 

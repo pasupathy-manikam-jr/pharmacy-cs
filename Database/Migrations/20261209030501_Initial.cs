@@ -180,7 +180,7 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.branch_id,
                         principalTable: "branches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -246,7 +246,7 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.customer_id,
                         principalTable: "customers",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -281,7 +281,7 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.setting_id,
                         principalTable: "einvoice_settings",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -307,7 +307,7 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.product_id,
                         principalTable: "products",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_batches_suppliers_supplier_id",
                         column: x => x.supplier_id,
@@ -400,19 +400,19 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.branch_id,
                         principalTable: "branches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_purchase_orders_suppliers_supplier_id",
                         column: x => x.supplier_id,
                         principalTable: "suppliers",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_purchase_orders_users_user_id",
                         column: x => x.user_id,
                         principalTable: "users",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -439,13 +439,13 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.branch_id,
                         principalTable: "branches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_shifts_users_user_id",
                         column: x => x.user_id,
                         principalTable: "users",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -495,13 +495,13 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.batch_id,
                         principalTable: "batches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_stock_levels_branches_branch_id",
                         column: x => x.branch_id,
                         principalTable: "branches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -531,13 +531,13 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.batch_id,
                         principalTable: "batches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_stock_movements_branches_branch_id",
                         column: x => x.branch_id,
                         principalTable: "branches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_stock_movements_users_user_id",
                         column: x => x.user_id,
@@ -572,7 +572,7 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.branch_id,
                         principalTable: "branches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_goods_receipts_purchase_orders_purchase_order_id",
                         column: x => x.purchase_order_id,
@@ -584,13 +584,13 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.supplier_id,
                         principalTable: "suppliers",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_goods_receipts_users_user_id",
                         column: x => x.user_id,
                         principalTable: "users",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -613,7 +613,7 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.product_id,
                         principalTable: "products",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_purchase_order_lines_purchase_orders_purchase_order_id",
                         column: x => x.purchase_order_id,
@@ -646,13 +646,13 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.branch_id,
                         principalTable: "branches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_customer_payments_customers_customer_id",
                         column: x => x.customer_id,
                         principalTable: "customers",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_customer_payments_shifts_shift_id",
                         column: x => x.shift_id,
@@ -664,7 +664,7 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.user_id,
                         principalTable: "users",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -700,7 +700,7 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.branch_id,
                         principalTable: "branches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_sales_customers_customer_id",
                         column: x => x.customer_id,
@@ -730,7 +730,7 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.user_id,
                         principalTable: "users",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -753,7 +753,7 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.batch_id,
                         principalTable: "batches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_goods_receipt_lines_goods_receipts_goods_receipt_id",
                         column: x => x.goods_receipt_id,
@@ -787,13 +787,13 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.branch_id,
                         principalTable: "branches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_refunds_sales_sale_id",
                         column: x => x.sale_id,
                         principalTable: "sales",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_refunds_shifts_shift_id",
                         column: x => x.shift_id,
@@ -805,7 +805,7 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.user_id,
                         principalTable: "users",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -832,13 +832,13 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.batch_id,
                         principalTable: "batches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_sale_lines_products_product_id",
                         column: x => x.product_id,
                         principalTable: "products",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_sale_lines_sales_sale_id",
                         column: x => x.sale_id,
@@ -878,13 +878,13 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.batch_id,
                         principalTable: "batches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_poison_register_entries_branches_branch_id",
                         column: x => x.branch_id,
                         principalTable: "branches",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_poison_register_entries_poison_register_entries_reverses_id",
                         column: x => x.reverses_id,
@@ -896,19 +896,19 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.product_id,
                         principalTable: "products",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_poison_register_entries_sale_lines_sale_line_id",
                         column: x => x.sale_line_id,
                         principalTable: "sale_lines",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_poison_register_entries_users_pharmacist_id",
                         column: x => x.pharmacist_id,
                         principalTable: "users",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -937,7 +937,7 @@ namespace Pharmacy.Database.Migrations
                         column: x => x.sale_line_id,
                         principalTable: "sale_lines",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 

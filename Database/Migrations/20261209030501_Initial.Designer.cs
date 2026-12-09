@@ -11,7 +11,7 @@ using Pharmacy.Database;
 namespace Pharmacy.Database.Migrations
 {
     [DbContext(typeof(AppDb))]
-    [Migration("20261209025032_Initial")]
+    [Migration("20261209030501_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -1647,7 +1647,7 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.Supplier", null)
@@ -1663,7 +1663,7 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Branch", null)
                         .WithMany()
                         .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
@@ -1672,13 +1672,13 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Branch", null)
                         .WithMany()
                         .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.Customer", null)
                         .WithMany()
                         .HasForeignKey("CustomerId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.Shift", null)
@@ -1689,7 +1689,7 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
@@ -1698,7 +1698,7 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.EInvoiceSetting", null)
                         .WithMany()
                         .HasForeignKey("SettingId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
@@ -1716,7 +1716,7 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Branch", null)
                         .WithMany()
                         .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.PurchaseOrder", null)
@@ -1727,13 +1727,13 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Supplier", "Supplier")
                         .WithMany()
                         .HasForeignKey("SupplierId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Supplier");
@@ -1744,7 +1744,7 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Batch", null)
                         .WithMany()
                         .HasForeignKey("BatchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.GoodsReceipt", null)
@@ -1759,25 +1759,25 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Batch", null)
                         .WithMany()
                         .HasForeignKey("BatchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.Branch", null)
                         .WithMany()
                         .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.User", null)
                         .WithMany()
                         .HasForeignKey("PharmacistId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.Product", null)
                         .WithMany()
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.PoisonRegisterEntry", null)
@@ -1788,7 +1788,7 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.SaleLine", null)
                         .WithMany()
                         .HasForeignKey("SaleLineId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
@@ -1802,7 +1802,7 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Customer", "Customer")
                         .WithMany()
                         .HasForeignKey("CustomerId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Customer");
@@ -1813,19 +1813,19 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Branch", null)
                         .WithMany()
                         .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.Supplier", null)
                         .WithMany()
                         .HasForeignKey("SupplierId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
@@ -1834,7 +1834,7 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Product", null)
                         .WithMany()
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.PurchaseOrder", null)
@@ -1849,13 +1849,13 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Branch", null)
                         .WithMany()
                         .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.Sale", null)
                         .WithMany()
                         .HasForeignKey("SaleId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.Shift", null)
@@ -1866,7 +1866,7 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
@@ -1881,7 +1881,7 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.SaleLine", null)
                         .WithMany()
                         .HasForeignKey("SaleLineId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
@@ -1890,7 +1890,7 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Branch", null)
                         .WithMany()
                         .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.Customer", null)
@@ -1916,7 +1916,7 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
@@ -1925,13 +1925,13 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Batch", "Batch")
                         .WithMany()
                         .HasForeignKey("BatchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.Sale", null)
@@ -1950,13 +1950,13 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Branch", null)
                         .WithMany()
                         .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
@@ -1965,13 +1965,13 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Batch", "Batch")
                         .WithMany()
                         .HasForeignKey("BatchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.Branch", null)
                         .WithMany()
                         .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Batch");
@@ -1982,13 +1982,13 @@ namespace Pharmacy.Database.Migrations
                     b.HasOne("Pharmacy.Database.Batch", "Batch")
                         .WithMany()
                         .HasForeignKey("BatchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.Branch", null)
                         .WithMany()
                         .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Pharmacy.Database.User", null)

@@ -17,3 +17,4 @@ appsettings.Local.json
 /.claude/settings.local.json
 /TestResults/
 .DS_Store
+/.claude/worktrees/

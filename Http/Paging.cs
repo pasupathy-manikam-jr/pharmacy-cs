@@ -47,6 +47,8 @@ public static class Paginator
     {
         var perPage = PerPage.Get(context);
         var page = int.TryParse(context.Request.Query["page"], out var p) && p > 0 ? p : 1;
+        // A huge ?page= is an empty page, as Laravel answers, not an overflowing Skip.
+        page = Math.Min(page, int.MaxValue / perPage);
         var total = await query.CountAsync();
         var rows = await query.Skip((page - 1) * perPage).Take(perPage).ToListAsync();
         return Shape(context, await map(rows), total, page, perPage);

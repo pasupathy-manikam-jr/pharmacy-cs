@@ -97,10 +97,11 @@ public static class Sales
         var form = await Form.Read(context);
         var v = context.Rules(form);
         var quantities = new Dictionary<long, int>();
-        foreach (var key in v.List("lines", required: true))
+        foreach (var key in v.List("lines", required: true, min: 1))
         {
             var qty = v.Integer($"lines.{key}", min: 0);
-            if (long.TryParse(key, out var lineId) && qty is { } q) quantities[lineId] = (int)Math.Min(q, int.MaxValue);
+            // A key that is no line id (0 never is) reaches the ledger, which says the item is not on this sale.
+            if (qty is { } q) quantities[long.TryParse(key, out var lineId) ? lineId : 0] = (int)Math.Min(q, int.MaxValue);
         }
         var reason = v.Text("reason", required: true);
         v.Check();
