@@ -175,6 +175,10 @@ ProductImport.Map(staff);
 Prescriptions.Map(staff);
 Register.Map(staff);
 AuditLogs.Map(staff);
+Users.Map(staff);
+Branches.Map(staff);
+Settings.Map(staff);
+Settings.MapPasskeys(app);
 
 app.Run();
 
