@@ -170,6 +170,11 @@ Stock.Map(staff);
 Suppliers.Map(staff);
 Receipts.Map(staff);
 PurchaseOrders.Map(staff);
+Products.Map(staff);
+ProductImport.Map(staff);
+Prescriptions.Map(staff);
+Register.Map(staff);
+AuditLogs.Map(staff);
 
 app.Run();
 
