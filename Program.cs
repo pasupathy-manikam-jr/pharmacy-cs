@@ -166,6 +166,10 @@ staff.MapPost("/customers/{id:long}/payments", Customers.Payment);
 
 var pharmacist = staff.MapGroup("").RequireRole(Roles.Owner, Roles.Pharmacist);
 pharmacist.MapPost("/sales/{id:long}/refund", Sales.Refund);
+Stock.Map(staff);
+Suppliers.Map(staff);
+Receipts.Map(staff);
+PurchaseOrders.Map(staff);
 
 app.Run();
 
