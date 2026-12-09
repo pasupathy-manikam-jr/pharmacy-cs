@@ -36,7 +36,8 @@ There is no Laravel for C#: this is plain ASP.NET Core minimal APIs with a small
 - Test: `dotnet test --solution pharmacy-cs.slnx` (filter: `-- --filter-method "*Fefo*"`).
 - Format C#: `dotnet format pharmacy-cs.slnx`; CI runs `--verify-no-changes`. Warnings are errors.
 - Frontend: `npm run types:check`, `npm run check` / `npm run check:fix`, `npm run build`.
-- Migrations: `dotnet ef migrations add <Name> -o Database/Migrations` (local tool, `dotnet tool restore`).
+- Migrations: `dotnet ef migrations add <Name> -o Database/Migrations` (local tool, `dotnet tool restore`). Run it
+  with no `.claude/worktrees/` checkouts present: EF finds the model snapshot by searching the folder tree.
 - Before pushing, run everything `.github/workflows/ci.yml` runs.
 
 ## Database

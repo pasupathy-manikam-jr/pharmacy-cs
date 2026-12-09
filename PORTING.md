@@ -12,32 +12,41 @@ Each module is ported from the PHP app (paths relative to its `app/`), with test
 - [x] Stock ledger and FEFO allocation, test-first (`Actions/Pharmacy/StockLedger`, `AllocateStock`)
 - [x] POS sale with the Poisons Act register, test-first (`CompleteSale`, `PosController`)
 - [x] Refunds with register reversals (`RefundSale`, `SaleController`)
-- [x] Goods receipts, stock adjustments and branch transfers: ledger side (`ReceiveGoods`, `AdjustStock`,
-      `TransferStock`); their pages are still to do (below)
 - [x] Dashboard, POS, shifts (open, close, cash summary), sales list and receipt, customers (list, create, edit,
       account payments, balance)
+- [x] Stock pages: index, movements, adjust, transfer; suppliers; goods receipts; purchase orders with status
+      changes (`StockController`, `SupplierController`, `GoodsReceiptController`, `PurchaseOrderController`). A receipt
+      can only close a purchase order of the user's own branch (PHP accepted any order id).
+- [x] Products with image upload (jpg/png/webp, 2 MB, checked by content) and CSV import + template
+      (`ProductController`, `ProductImportController`). The whole form, image included, is validated before saving.
+- [x] Prescriptions, the four Poisons Act registers with date filters, audit log (`PrescriptionController`,
+      `RegisterController`, `AuditLogController`)
+- [x] Reports: daily takings, sales by product, by staff, payment methods, stock valuation, write-offs, each with
+      CSV (`ReportController`)
+- [x] Users, branches (+ switch), settings: profile, password, appearance, security page behind password
+      confirmation (`UserController`, `BranchController`, `Settings/*`)
+- [x] Daily stock digest mail at 07:47 MYT (`pharmacy:stock-digest`; `dotnet Pharmacy.dll pharmacy:stock-digest`
+      runs it now). Mail: `Mail:Mailer` = log or smtp; SMTP sending not tried against a real server.
+- [~] MyInvois e-invoicing (the parts of `e-invoice-sdk` pharmacy calls): submit/poll/cancel for sales and refund
+      notes, monthly consolidation, settings. Drivers: `disabled` (default, staging), `fake` (tests), `myinvois`
+      (HTTP client for unsigned v1.0 documents). **Tested only**: the real driver has never talked to LHDN. Not
+      ported: XAdES signing (so production, which requires signed documents, cannot submit), the local Jiannius
+      validator. Credentials are encrypted with ASP.NET Data Protection, so rows saved by the PHP app must be
+      re-entered. Line amounts follow the SDK's documented meaning (the PHP builder subtracted discounts twice).
 - [x] Seeder: branch, the four demo logins, suppliers, 22 products with two batches each, customers, a closed
       shift of demo trading with a refund, a draft purchase order (`DatabaseSeeder`)
 
-## To do, in order
+## To do
 
-- [ ] Stock pages: index, movements, adjust, transfer (`StockController`)
-- [ ] Products (+ image upload) and CSV import (`ProductController`, `ProductImportController`)
-- [ ] Suppliers, goods receipts, purchase orders (`SupplierController`, `GoodsReceiptController`,
-      `PurchaseOrderController`)
-- [ ] Prescriptions, poison registers (`PrescriptionController`, `RegisterController`)
-- [ ] Reports + CSV (`ReportController`)
-- [ ] Users, branches (+ switch), audit log (`UserController`, `BranchController`, `AuditLogController`)
-- [ ] Settings: profile, password, appearance (`Settings/*`)
-- [ ] Daily stock digest mail at 07:47 (`pharmacy:stock-digest`)
-- [ ] MyInvois e-invoicing (the parts of `e-invoice-sdk` pharmacy calls): summary on receipts is done; documents,
-      submit/poll/cancel, consolidation and settings pages are not. Keep it disabled on staging; "tested" at most.
-- [ ] `DemoHistorySeeder` (30 days of backdated trading, a second branch, packshots)
+- [ ] `DemoHistorySeeder` (30 days of backdated trading, a second branch, packshot images)
+- [ ] The 6-a-minute limit on password changes (`throttle:6,1`)
+- [ ] Malay and Chinese text for the few strings new to this port ("Passkeys are not available.",
+      "E-invoicing is not enabled on this server.")
 
 ## Not ported (decided)
 
-- Two-factor authentication, passkeys, password reset, email verification: the login page's passkey button and
-  the security page's two-factor section have no backend here.
+- Two-factor authentication, passkeys, password reset, email verification. The passkey endpoints answer 422
+  "Passkeys are not available." so the login page shows an error instead of breaking.
 - Password rule: min 8 (min 12 + mixed case, numbers, symbols in Production), without the "uncompromised"
   (HaveIBeenPwned) check.
 

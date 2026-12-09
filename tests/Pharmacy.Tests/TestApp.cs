@@ -35,6 +35,7 @@ public sealed class TestApp : WebApplicationFactory<Program>
             ["ConnectionStrings:Default"] = keepAlive.ConnectionString,
             ["Storage:App"] = Storage,
             ["EInvoice:Driver"] = "fake",
+            ["App:Url"] = "http://localhost",
         }));
     }
 
