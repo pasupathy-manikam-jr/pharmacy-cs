@@ -78,6 +78,7 @@ builder.Services.AddSingleton<Clock>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<Audit>();
 builder.Services.AddScoped<Ledger>();
+builder.Services.AddHostedService<StockDigestSchedule>();
 
 var app = builder.Build();
 
@@ -88,6 +89,15 @@ if (args.Contains("migrate") || args.Contains("db:seed"))
     var db = scope.ServiceProvider.GetRequiredService<AppDb>();
     if (args.Contains("migrate")) await db.Database.MigrateAsync();
     if (args.Contains("db:seed")) await Seeder.Run(scope.ServiceProvider);
+    return;
+}
+
+// `dotnet Pharmacy.dll pharmacy:stock-digest`: the daily digest on demand (the schedule runs it at 07:47).
+if (args.Contains("pharmacy:stock-digest"))
+{
+    using (var scope = app.Services.CreateScope())
+        Console.WriteLine($"Stock digest: {(await StockDigest.Run(scope.ServiceProvider)).Count} mail(s) sent.");
+    await app.DisposeAsync(); // flushes the console log (the "log" mailer writes there)
     return;
 }
 
@@ -179,6 +189,7 @@ Users.Map(staff);
 Branches.Map(staff);
 Settings.Map(staff);
 Settings.MapPasskeys(app);
+Reports.Map(staff);
 
 app.Run();
 
