@@ -1,0 +1,50 @@
+name: Release
+
+# Builds the Linux bundle the server runs: the self-contained app (no .NET on the server), public/ with the
+# compiled assets (vite base /pharmacy-cs/build/) and deploy/run.sh. Nothing is built on the server.
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: release-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    bundle:
+        name: Bundle
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: actions/setup-dotnet@v6
+              with:
+                  global-json-file: global.json
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  cache: npm
+
+            - name: Build assets
+              run: npm ci && npm run build
+              env:
+                  APP_PATH_PREFIX: pharmacy-cs
+
+            - name: Publish app
+              run: dotnet publish Pharmacy.csproj -c Release -r linux-x64 --self-contained -o bundle
+
+            - name: Pack
+              run: |
+                  cp -r public deploy bundle/
+                  tar -czf pharmacy-cs.tar.gz -C bundle .
+
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: pharmacy-cs-${{ github.sha }}
+                  path: pharmacy-cs.tar.gz
+                  retention-days: 14

@@ -1,0 +1,9 @@
+# ~/ui.staging.oriclabdev.com/public/pharmacy-cs/.htaccess on the staging box.
+# pharmacy-cs (ASP.NET Core) listens on 127.0.0.1:8203; Apache proxies the whole path, prefix included.
+# BLOCKED (2026-12-09): this host answers 403 to .htaccess [P] rules (static files in the same dir are served),
+# so the proxy needs the root-side config in deploy/apache-proxy.conf.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ http://127.0.0.1:8203/pharmacy-cs/$1 [P,L]
+</IfModule>
+Options -Indexes

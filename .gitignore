@@ -1,0 +1,19 @@
+# .NET
+bin/
+obj/
+
+# Node and Vite
+/node_modules
+/.vite
+/public/build
+/public/hot
+
+# Local secrets and runtime state
+appsettings.Local.json
+/storage/
+.env
+
+# Claude Code local settings
+/.claude/settings.local.json
+/TestResults/
+.DS_Store
