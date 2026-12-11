@@ -26,6 +26,22 @@ public sealed class HttpFlowTests
     }
 
     [Fact]
+    public async Task Demo_history_seeds_a_month_of_trading_and_a_second_branch()
+    {
+        using var app = new TestApp();
+        await app.Run(s => Seeder.Run(s, history: true));
+
+        Assert.True(app.Query(db => db.Sales.Count()) > 60);
+        Assert.True(app.Query(db => db.Refunds.Count()) >= 1);
+        Assert.Equal(5, app.Query(db => db.PurchaseOrders.Count()));
+        var bangsar = app.Query(db => db.Branches.Single(b => b.Name.EndsWith("Bangsar")).Id);
+        // A product sold out over the month is left out of the transfer, as in PHP.
+        Assert.InRange(app.Query(db => db.StockLevels.Count(l => l.BranchId == bangsar && l.Qty == 10)), 1, 5);
+        Assert.All(app.Query(db => db.StockLevels.Select(l => l.Qty).ToList()), qty => Assert.True(qty >= 0));
+        Assert.True(File.Exists(Path.Combine(app.Storage, "public/products/demo-1.svg")));
+    }
+
+    [Fact]
     public async Task Wrong_password_goes_back_with_an_error()
     {
         using var app = new TestApp();

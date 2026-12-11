@@ -36,14 +36,15 @@ public static class Seeder
         ("Omron Face Mask", "Surgical mask", "50s", "Box", PoisonGroup.None, "9556000000226", 1800, 5),
     ];
 
-    public static async Task Run(IServiceProvider services)
+    /// `history`: add `DemoHistory` (a month of backdated trading) after a fresh seed. Tests leave it out, as PHP does.
+    public static async Task Run(IServiceProvider services, bool history = false)
     {
         var db = services.GetRequiredService<AppDb>();
         // All or nothing: a failed seed leaves an empty database to retry on.
-        await db.Transaction(async () => { await Seed(services, db); return 0; });
+        if (await db.Transaction(() => Seed(services, db)) && history) await DemoHistory.Run(services);
     }
 
-    static async Task Seed(IServiceProvider services, AppDb db)
+    static async Task<bool> Seed(IServiceProvider services, AppDb db)
     {
         var ledger = services.GetRequiredService<Ledger>();
         var clock = db.Clock;
@@ -52,7 +53,7 @@ public static class Seeder
         foreach (var role in Roles.All)
             if (!await db.Roles.AnyAsync(r => r.Name == role)) db.Roles.Add(new Role { Name = role });
         await db.SaveChangesAsync();
-        if (await db.Users.AnyAsync()) return;
+        if (await db.Users.AnyAsync()) return false;
 
         var branch = new Branch
         {
@@ -119,7 +120,7 @@ public static class Seeder
         await db.SaveChangesAsync();
 
         await DemoTrading(db, ledger, branch, products.ToDictionary(p => p.Name), tan, supplier);
-        // ponytail: PHP's DemoHistorySeeder (30 days of backdated trading, a second branch, packshots) is not ported.
+        return true;
     }
 
     /// A closed shift with a few sales, a credit sale, a partial refund and a draft purchase order.

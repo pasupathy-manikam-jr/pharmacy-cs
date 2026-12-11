@@ -173,6 +173,18 @@ public sealed class AdminPagesTests
     }
 
     [Fact]
+    public async Task Password_changes_are_limited_to_six_a_minute()
+    {
+        using var app = new TestApp();
+        var browser = await app.SignedIn(app.Staff(app.Branch(), Roles.Cashier));
+        var wrong = new { current_password = "wrong", password = "new-password", password_confirmation = "new-password" };
+
+        for (var i = 0; i < 6; i++) Assert.NotEqual(HttpStatusCode.TooManyRequests, (await browser.Visit(HttpMethod.Put, "/settings/password", wrong)).StatusCode);
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await browser.Visit(HttpMethod.Put, "/settings/password", wrong)).StatusCode);
+    }
+
+    [Fact]
     public async Task Passkey_sign_in_answers_with_a_json_error()
     {
         using var app = new TestApp();

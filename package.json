@@ -4,7 +4,7 @@
     "type": "module",
     "scripts": {
         "dev": "concurrently --kill-others --names server,vite --prefix-colors blue,magenta \"npm run dev:server\" \"npm run dev:vite\"",
-        "dev:server": "dotnet watch run --project Pharmacy.csproj --no-hot-reload",
+        "dev:server": "ASPNETCORE_ENVIRONMENT=Development dotnet watch run --project Pharmacy.csproj --no-hot-reload",
         "dev:vite": "vp dev",
         "build": "vp build",
         "check": "vp check",

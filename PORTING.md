@@ -36,12 +36,11 @@ Each module is ported from the PHP app (paths relative to its `app/`), with test
 - [x] Seeder: branch, the four demo logins, suppliers, 22 products with two batches each, customers, a closed
       shift of demo trading with a refund, a draft purchase order (`DatabaseSeeder`)
 
-## To do
-
-- [ ] `DemoHistorySeeder` (30 days of backdated trading, a second branch, packshot images)
-- [ ] The 6-a-minute limit on password changes (`throttle:6,1`)
-- [ ] Malay and Chinese text for the few strings new to this port ("Passkeys are not available.",
-      "E-invoicing is not enabled on this server.")
+- [x] `DemoHistorySeeder` as `Database/DemoHistory.cs` (30 days of backdated trading, a second branch with a
+      transfer, packshot images), run by `db:seed` after a fresh seed; tests skip it as PHP's do. Not ported: its
+      sandbox e-invoices (PHP adds them only under the fake driver).
+- [x] The 6-a-minute limit on password changes (`throttle:6,1`), ASP.NET's rate limiter
+- [x] Malay and Chinese text for the strings new to this port
 
 ## Not ported (decided)
 

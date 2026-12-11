@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Pharmacy;
 using Pharmacy.Auth;
@@ -74,6 +75,14 @@ builder.Services.AddAntiforgery(options =>
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto);
 
+// Laravel's `throttle:6,1` on the password change: six requests a minute per signed-in user.
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("password", context => System.Threading.RateLimiting.RateLimitPartition.GetFixedWindowLimiter(
+        context.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "",
+        _ => new System.Threading.RateLimiting.FixedWindowRateLimiterOptions { PermitLimit = 6, Window = TimeSpan.FromMinutes(1) }));
+});
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<Clock>();
 builder.Services.AddHttpContextAccessor();
@@ -90,7 +99,7 @@ if (args.Contains("migrate") || args.Contains("db:seed"))
     using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<AppDb>();
     if (args.Contains("migrate")) await db.Database.MigrateAsync();
-    if (args.Contains("db:seed")) await Seeder.Run(scope.ServiceProvider);
+    if (args.Contains("db:seed")) await Seeder.Run(scope.ServiceProvider, history: true);
     return;
 }
 
@@ -125,6 +134,7 @@ app.Use(MethodOverride.Middleware);
 app.UseRouting();
 app.UseSession();
 app.UseAuthentication();
+app.UseRateLimiter();
 app.Use(CurrentUserExtensions.LoadUser);
 app.UseAuthorization();
 app.Use(Inertia.Middleware);

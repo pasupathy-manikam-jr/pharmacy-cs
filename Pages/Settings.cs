@@ -18,8 +18,7 @@ public static partial class Settings
         staff.MapGet("/settings/profile", Profile);
         staff.MapPatch("/settings/profile", UpdateProfile);
         staff.MapGet("/settings/security", Security).AddEndpointFilter(Session.RequirePassword);
-        // ponytail: Laravel's throttle:6,1 on this route is not ported; current_password already guards it.
-        staff.MapPut("/settings/password", UpdatePassword);
+        staff.MapPut("/settings/password", UpdatePassword).RequireRateLimiting("password");
         staff.MapGet("/settings/appearance", () => Inertia.Render("settings/Appearance"));
     }
 
