@@ -47,4 +47,4 @@ jobs:
               with:
                   name: pharmacy-cs-${{ github.sha }}
                   path: pharmacy-cs.tar.gz
-                  retention-days: 14
+                  retention-days: 3
